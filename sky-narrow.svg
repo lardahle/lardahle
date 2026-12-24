@@ -202,8 +202,8 @@
 <circle cx="198" cy="70" r="7.9" fill="#fff6e6"/>
 <circle cx="198" cy="182" r="24.1" fill="url(#g)" class="t" style="animation-delay:-0.2s"/>
 <circle cx="198" cy="182" r="7.1" fill="#fff6e6"/>
-<circle cx="112" cy="182" r="18.8" fill="url(#g)" class="t" style="animation-delay:-1.4s"/>
-<circle cx="112" cy="182" r="5.5" fill="#fff6e6"/>
+<circle cx="112" cy="182" r="20.4" fill="url(#g)" class="t" style="animation-delay:-1.4s"/>
+<circle cx="112" cy="182" r="6.0" fill="#fff6e6"/>
 <circle cx="133" cy="94" r="3.4" fill="#8fa3cc"/>
 <circle cx="112" cy="106" r="2.4" fill="#dbe6ff"/>
 <circle cx="112" cy="146" r="2.4" fill="#dbe6ff"/>
