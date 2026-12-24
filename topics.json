@@ -1,0 +1,25 @@
+{
+  "login": "lardahle",
+  "author_name": "Landon Dahle",
+  "window_days": 90,
+  "topics": [
+    {"name": "Teaching in the open", "figure": "book",
+     "repos": ["NielsonZoltan/NZ-University-Embedded-C-Course", "NielsonZoltan/NZ-University-Motor-Control-Course", "NielsonZoltan/NZ-University-Hardware-Course", "NielsonZoltan/NZ-University-Tools", "lardahle/Bootstrap-MBA", "NielsonZoltan/NZ-University-Course-Template"],
+     "start": "[Embedded C course](https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course), free and at your own pace"},
+    {"name": "Making hardware", "figure": "chip",
+     "repos": ["NielsonZoltan/kicad-design-automation", "NielsonZoltan/LumenPnP-PCB-Stand-and-Discrete-Tray-Generator", "NielsonZoltan/ai-hardware-design-template", "lardahle/vibe-cad", "lardahle/PIC16F15244-Notes"],
+     "start": "[vibe-cad](https://github.com/lardahle/vibe-cad), describe a part and get a printable file"},
+    {"name": "Dreams and sleep", "figure": "moon",
+     "repos": ["lardahle/oneiro", "lardahle/fitbit-sense2-toolkit"],
+     "start": "[Oneiro](https://github.com/lardahle/oneiro), a watch face that trains lucid dreaming"},
+    {"name": "Space", "figure": "rocket",
+     "repos": ["lardahle/skywall", "lardahle/astronaut-prep", "lardahle/russian-anki-astronaut-prep"],
+     "start": "[Skywall](https://github.com/lardahle/skywall), a wallpaper of the sky behind your monitor"},
+    {"name": "Talking to computers", "figure": "key",
+     "repos": ["lardahle/unexpected-cyberdeck", "lardahle/voice-toggle"],
+     "start": "[voice-toggle](https://github.com/lardahle/voice-toggle), press a key, speak, paste"},
+    {"name": "Helping people out", "figure": "house",
+     "repos": ["The-ARX-Foundation/cognitive-os", "The-ARX-Foundation/TheInfiniteRunway", "R4-Reach/wnc-supply-sites"],
+     "start": "[Cognitive OS](https://github.com/The-ARX-Foundation/cognitive-os), donated devices set up for focus"}
+  ]
+}
