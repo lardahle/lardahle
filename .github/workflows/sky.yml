@@ -16,5 +16,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md sky.svg sky-narrow.svg
+          git add README.md sky.svg sky-narrow.svg stats.svg stats-narrow.svg
           git diff --cached --quiet || (git commit -m "Redraw the sky" && git push)

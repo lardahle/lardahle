@@ -4,7 +4,9 @@ Each topic in topics.json is a constellation. Its named stars are public repos,
 sized by how many separate days had a commit in the last 90. Standard library only.
 
   python sky.py               read commit dates from the GitHub API
-  python sky.py --days FILE   use {"owner/repo": ["2026-12-01", ...]} instead
+  python sky.py --days FILE   use {"owner/repo": ["2026-12-01", ...]} instead, and leave the stats alone
+
+The stats strip (stats.svg) is the past year from GitHub's contribution calendar, one star per day.
 """
 import datetime as dt
 import json
@@ -62,6 +64,65 @@ def fetch_days(repo, cfg, since):
         page += 1
 
 
+STATS_QUERY = """query($login: String!) { user(login: $login) {
+  contributionsCollection {
+    totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
+    contributionCalendar { totalContributions weeks { contributionDays { date weekday contributionCount } } }
+  }
+  repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { nodes { stargazerCount } }
+} }"""
+
+
+def fetch_stats(cfg):
+    body = json.dumps({"query": STATS_QUERY, "variables": {"login": cfg["login"]}}).encode()
+    req = urllib.request.Request("https://api.github.com/graphql", data=body,
+                                 headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        answer = json.load(r)
+    if answer.get("errors"):
+        raise SystemExit(f"GitHub refused the stats query: {answer['errors']}")
+    user = answer["data"]["user"]
+    c = user["contributionsCollection"]
+    return {
+        "totals": [("contributions", c["contributionCalendar"]["totalContributions"]),
+                   ("public commits", c["totalCommitContributions"]),
+                   ("pull requests", c["totalPullRequestContributions"]),
+                   ("issues", c["totalIssueContributions"]),
+                   ("reviews", c["totalPullRequestReviewContributions"]),
+                   ("stars earned", sum(n["stargazerCount"] for n in user["repositories"]["nodes"]))],
+        "weeks": [[(d["date"], d["weekday"], d["contributionCount"]) for d in w["contributionDays"]]
+                  for w in c["contributionCalendar"]["weeks"]],
+    }
+
+
+def draw_stats(name, stats, w, h, per_row, n_weeks, step):
+    weeks = stats["weeks"][-n_weeks:]
+    counts = sorted(n for week in weeks for _, _, n in week if n)
+    top = counts[int(len(counts) * .95)] if counts else 1  # one huge day shouldn't dim the rest
+    totals = ", ".join(f"{n:,} {label}" for label, n in stats["totals"])
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Past year on GitHub: {totals}">',
+           '<style>text{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-anchor:middle}</style>',
+           f'<rect width="{w}" height="{h}" rx="14" fill="#04060c"/>']
+    for i, (label, n) in enumerate(stats["totals"]):
+        x, y = w * (i % per_row + .5) / per_row, 72 + 96 * (i // per_row)
+        out.append(f'<text x="{x:.0f}" y="{y}" font-size="42" font-weight="600" fill="#fff6e6">{n:,}</text>')
+        out.append(f'<text x="{x:.0f}" y="{y + 30}" font-size="20" fill="#93a9da">{label}</text>')
+    left, y0 = (w - step * (len(weeks) - 1)) / 2, h - 44 - step * 6
+    month = None
+    for i, week in enumerate(weeks):
+        x = left + i * step
+        m = week[0][0][5:7]
+        if m != month and month is not None and i < len(weeks) - 1:
+            out.append(f'<text x="{x:.0f}" y="{y0 - 22:.0f}" font-size="17" fill="#6f90d8">{dt.date(2000, int(m), 1):%b}</text>')
+        month = m
+        for _, day, n in week:
+            glow = math.sqrt(min(1, n / top))
+            r, colour = (1.8 + glow * step * .3, "#fff1d6") if n else (1.6, "#3a4a70")
+            out.append(f'<circle cx="{x:.1f}" cy="{y0 + day * step:.1f}" r="{r:.1f}" fill="{colour}" opacity="{.45 + .55 * glow if n else 1:.2f}"/>')
+    out.append("</svg>")
+    (HERE / name).write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
 def draw(name, topics, days):
     w, h, spots, scale, name_stars = LAYOUTS[name]
     rnd = random.Random(420)
@@ -109,6 +170,9 @@ def main():
         days = {r: {d for d in given.get(r, []) if d >= str(since)} for r in repos}
     else:
         days = {r: fetch_days(r, cfg, since) for r in repos}
+        stats = fetch_stats(cfg)
+        draw_stats("stats.svg", stats, 1200, 350, 6, 53, 21)
+        draw_stats("stats-narrow.svg", stats, 600, 470, 3, 26, 21)
     for t in cfg["topics"]:
         t["days"] = set().union(*(days[r] for r in t["repos"]))
     topics = sorted(cfg["topics"], key=lambda t: -len(t["days"]))

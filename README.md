@@ -18,6 +18,11 @@ These are the things I keep coming back to. Every bright star is a public repo, 
 
 <!-- /topics -->
 
+<picture>
+  <source media="(max-width: 600px)" srcset="stats-narrow.svg">
+  <img src="stats.svg" width="100%" alt="My past year on GitHub: totals for contributions, commits, pull requests, issues, reviews and stars, above a field of stars with one for each day, brighter on busier days.">
+</picture>
+
 ### We'd probably get along if
 
 - you have tried to wake up inside a dream, or want to
@@ -28,4 +33,4 @@ These are the things I keep coming back to. Every bright star is a public repo, 
 
 If one of those is you, [say hi](https://www.linkedin.com/in/landon-dahle) or open an issue on anything above. You don't need to be good at it yet.
 
-<sub>Days with a commit in the last 90, public repos only. The sky redraws itself every Monday.</sub>
+<sub>Topics count days with a commit in the last 90, public repos only. The star field is one star per day for the past year. Everything redraws itself every Monday.</sub>
