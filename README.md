@@ -20,7 +20,7 @@ These are the things I keep coming back to. Every bright star is a public repo, 
 
 <picture>
   <source media="(max-width: 600px)" srcset="stats-narrow.svg">
-  <img src="stats.svg" width="100%" alt="My past year on GitHub: totals for contributions, commits, pull requests, issues, reviews and stars, above a field of stars with one for each day, brighter on busier days.">
+  <img src="stats.svg" width="100%" alt="My past year on GitHub: totals for contributions, commits, pull requests, issues and stars, above a field of stars with one for each day, brighter on busier days.">
 </picture>
 
 ### We'd probably get along if

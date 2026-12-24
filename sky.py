@@ -57,7 +57,7 @@ def fetch_days(repo, cfg, since):
             batch = json.load(r)
         for c in batch:
             login = (c.get("author") or {}).get("login")
-            if login == cfg["login"] or c["commit"]["author"]["name"] == cfg["author_name"]:
+            if login == cfg["login"] or c["commit"]["author"]["name"] in cfg["author_names"]:
                 days.add(c["commit"]["author"]["date"][:10])
         if len(batch) < 100:
             return days
@@ -66,7 +66,7 @@ def fetch_days(repo, cfg, since):
 
 STATS_QUERY = """query($login: String!) { user(login: $login) {
   contributionsCollection {
-    totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
+    totalCommitContributions totalPullRequestContributions totalIssueContributions
     contributionCalendar { totalContributions weeks { contributionDays { date weekday contributionCount } } }
   }
   repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { nodes { stargazerCount } }
@@ -88,7 +88,6 @@ def fetch_stats(cfg):
                    ("public commits", c["totalCommitContributions"]),
                    ("pull requests", c["totalPullRequestContributions"]),
                    ("issues", c["totalIssueContributions"]),
-                   ("reviews", c["totalPullRequestReviewContributions"]),
                    ("stars earned", sum(n["stargazerCount"] for n in user["repositories"]["nodes"]))],
         "weeks": [[(d["date"], d["weekday"], d["contributionCount"]) for d in w["contributionDays"]]
                   for w in c["contributionCalendar"]["weeks"]],
@@ -104,7 +103,10 @@ def draw_stats(name, stats, w, h, per_row, n_weeks, step):
            '<style>text{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-anchor:middle}</style>',
            f'<rect width="{w}" height="{h}" rx="14" fill="#04060c"/>']
     for i, (label, n) in enumerate(stats["totals"]):
-        x, y = w * (i % per_row + .5) / per_row, 72 + 96 * (i // per_row)
+        row = i // per_row
+        in_row = min(per_row, len(stats["totals"]) - row * per_row)
+        x, y = w / 2 + w / per_row * (i % per_row - (in_row - 1) / 2), 72 + 96 * row
+        label = {"stars earned": "star earned", "issues": "issue", "pull requests": "pull request"}.get(label, label) if n == 1 else label
         out.append(f'<text x="{x:.0f}" y="{y}" font-size="42" font-weight="600" fill="#fff6e6">{n:,}</text>')
         out.append(f'<text x="{x:.0f}" y="{y + 30}" font-size="20" fill="#93a9da">{label}</text>')
     left, y0 = (w - step * (len(weeks) - 1)) / 2, h - 44 - step * 6
@@ -171,7 +173,7 @@ def main():
     else:
         days = {r: fetch_days(r, cfg, since) for r in repos}
         stats = fetch_stats(cfg)
-        draw_stats("stats.svg", stats, 1200, 350, 6, 53, 21)
+        draw_stats("stats.svg", stats, 1200, 350, 5, 53, 21)
         draw_stats("stats-narrow.svg", stats, 600, 470, 3, 26, 21)
     for t in cfg["topics"]:
         t["days"] = set().union(*(days[r] for r in t["repos"]))

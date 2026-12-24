@@ -1,6 +1,6 @@
 {
   "login": "lardahle",
-  "author_name": "Landon Dahle",
+  "author_names": ["Landon Dahle"],
   "window_days": 90,
   "topics": [
     {"name": "Teaching in the open", "figure": "book",
