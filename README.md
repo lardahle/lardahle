@@ -9,11 +9,11 @@ These are the things I keep coming back to. Every bright star is a public repo, 
 
 | Lately | Days I worked on it | Start here |
 |:--|:--|:--|
-| **Making hardware** | `██████████` 19 | [vibe-cad](https://github.com/lardahle/vibe-cad), describe a part and get a printable file |
-| **Teaching in the open** | `██████░░░░` 12 | [Embedded C course](https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course), free and at your own pace |
-| **Dreams and sleep** | `████░░░░░░` 7 | [Oneiro](https://github.com/lardahle/oneiro), a watch face that trains lucid dreaming |
+| **Making hardware** | `██████████` 20 | [vibe-cad](https://github.com/lardahle/vibe-cad), describe a part and get a printable file |
+| **Teaching in the open** | `███████░░░` 14 | [Embedded C course](https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course), free and at your own pace |
+| **Dreams and sleep** | `███░░░░░░░` 6 | [Oneiro](https://github.com/lardahle/oneiro), a watch face that trains lucid dreaming |
+| **Space** | `███░░░░░░░` 6 | [Skywall](https://github.com/lardahle/skywall), a wallpaper of the sky behind your monitor |
 | **Helping people out** | `██░░░░░░░░` 4 | [Cognitive OS](https://github.com/The-ARX-Foundation/cognitive-os), donated devices set up for focus |
-| **Space** | `██░░░░░░░░` 3 | [Skywall](https://github.com/lardahle/skywall), a wallpaper of the sky behind your monitor |
 | **Talking to computers** | `█░░░░░░░░░` 2 | [voice-toggle](https://github.com/lardahle/voice-toggle), press a key, speak, paste |
 
 <!-- /topics -->
